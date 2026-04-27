@@ -13,116 +13,85 @@
         }
 
         body {
-            /* COLE O LINK DA IMAGEM ABAIXO */
-            background-image: url('imagem.png'); 
+            /* Substitua pelo caminho da sua imagem pixel art */
+            background-image: url('image_d8166f.jpg'); 
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
             height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
             color: white;
         }
 
-        /* Overlay para escurecer levemente o fundo e dar leitura */
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            z-index: -1;
+        /* Container do Vídeo (Canto Inferior Esquerdo) */
+        .video-fixed-section {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 320px; /* Ajuste conforme necessário */
+            z-index: 10;
         }
 
-        .main-container {
-            display: flex;
-            width: 90%;
-            max-width: 1200px;
-            gap: 40px;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-
-        /* Coluna Esquerda: Vídeo */
-        .video-section {
-            flex: 1.5;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .video-container {
+        .video-wrapper {
             position: relative;
-            padding-bottom: 56.25%; /* Proporção 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
-            overflow: hidden;
             border-radius: 12px;
-            background: rgba(0,0,0,0.2);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255,255,255,0.2);
         }
 
-        .video-container iframe {
+        .video-wrapper iframe {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: none;
         }
 
-        /* Coluna Direita: Player */
-        .player-section {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .music-player {
-            width: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 25px;
+        /* Container do Player (Canto Inferior Direito) */
+        .player-fixed-section {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 350px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 20px;
             border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .player-fixed-section h1 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: left;
         }
 
         .controls {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 20px;
             margin-bottom: 15px;
         }
 
         button {
             background: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 50px;
+            padding: 8px 25px;
+            border-radius: 20px;
             cursor: pointer;
             font-weight: bold;
-            transition: transform 0.2s, background 0.2s;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
         }
 
-        button:hover {
-            transform: scale(1.05);
-            background: #ddd;
-        }
+        button:hover { transform: scale(1.05); }
 
         .timeline-container {
-            width: 100%;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -134,47 +103,37 @@
             accent-color: #fff;
         }
 
-        .time {
-            font-size: 0.8rem;
-            font-family: monospace;
-        }
+        .time { font-size: 0.75rem; font-family: monospace; }
 
-        @media (max-width: 850px) {
-            .main-container {
-                flex-direction: column;
-                height: auto;
-            }
+        /* Responsividade Básica */
+        @media (max-width: 768px) {
+            body { overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px; }
+            .video-fixed-section, .player-fixed-section { position: relative; bottom: 0; left: 0; right: 0; width: 100%; max-width: 400px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="overlay"></div>
+    <div class="video-fixed-section">
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/pyJHoaawYYQ" title="Mais Escolas Paraná 2026" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+    </div>
 
-    <div class="main-container">
-        <div class="video-section">
-            <div class="video-container">
-                <iframe width="1335" height="751" src="https://www.youtube.com/embed/pyJHoaawYYQ" title="Mais Escolas Paraná 2026" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
+    <div class="player-fixed-section">
+        <h1>O Blues da Prova Adiada</h1>
+        
+        <div class="controls">
+            <button id="playPauseBtn">PLAY</button>
+        </div>
+        
+        <div class="timeline-container">
+            <span class="time" id="currentTime">0:00</span>
+            <input type="range" id="seekSlider" value="0" max="100">
+            <span class="time" id="totalDuration">0:00</span>
         </div>
 
-        <div class="player-section">
-            <h1>O Blues da Prova Adiada</h1>
-            
-            <div class="music-player">
-                <div class="controls">
-                    <button id="playPauseBtn">PLAY</button>
-                </div>
-                
-                <div class="timeline-container">
-                    <span class="time" id="currentTime">0:00</span>
-                    <input type="range" id="seekSlider" value="0" max="100">
-                    <span class="time" id="totalDuration">0:00</span>
-                </div>
-            </div>
-
-            <audio id="audioTrack" src="musica.mp3"></audio>
-        </div>
+        <audio id="audioTrack" src="musica.mp3"></audio>
     </div>
 
     <script>
@@ -184,7 +143,6 @@
         const currentTime = document.getElementById('currentTime');
         const totalDuration = document.getElementById('totalDuration');
 
-        // Play/Pause toggle
         playPauseBtn.addEventListener('click', () => {
             if (audio.paused) {
                 audio.play();
@@ -195,31 +153,26 @@
             }
         });
 
-        // Atualizar timeline conforme a música toca
         audio.addEventListener('timeupdate', () => {
             const value = (audio.currentTime / audio.duration) * 100;
             seekSlider.value = value || 0;
-            
             currentTime.innerText = formatTime(audio.currentTime);
             if (!isNaN(audio.duration)) {
                 totalDuration.innerText = formatTime(audio.duration);
             }
         });
 
-        // Ir para ponto específico da música
         seekSlider.addEventListener('input', () => {
             const time = (seekSlider.value / 100) * audio.duration;
             audio.currentTime = time;
         });
 
-        // Formatar segundos em MM:SS
         function formatTime(seconds) {
             const min = Math.floor(seconds / 60);
             const sec = Math.floor(seconds % 60);
             return `${min}:${sec < 10 ? '0' + sec : sec}`;
         }
 
-        // Carregar duração total assim que o áudio estiver pronto
         audio.addEventListener('loadedmetadata', () => {
             totalDuration.innerText = formatTime(audio.duration);
         });
